@@ -130,6 +130,7 @@ const query = parseRouteParams($route.query, [
   'screenshot',
   'hideGrid',
   'selectPlace',
+  'batch',
 ]);
 
 const isVisibleSrisLayer = ref(true);
@@ -456,6 +457,17 @@ function onChangeSublayers(layer: any) {
 
 if (query.place || query.informationalForm) {
   await mapLayers.zoom(rusysService.id);
+}
+
+if (query.screenshot && query.batch) {
+  window.__screenshotBatch = {
+    async show({ place }: { place: number }) {
+      filterById('id', place);
+      mapLayers.updateLayerQuery(rusysService.id);
+      mapLayers.updateLayerQuery(rusysGridService.id);
+      await mapLayers.zoom(rusysService.id);
+    },
+  };
 }
 
 if ((query.hideGrid || query.request) && user) {
