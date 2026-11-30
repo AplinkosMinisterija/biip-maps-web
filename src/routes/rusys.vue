@@ -130,6 +130,7 @@ const query = parseRouteParams($route.query, [
   'screenshot',
   'hideGrid',
   'selectPlace',
+  'batch',
 ]);
 
 const isVisibleSrisLayer = ref(true);
@@ -456,6 +457,22 @@ function onChangeSublayers(layer: any) {
 
 if (query.place || query.informationalForm) {
   await mapLayers.zoom(rusysService.id);
+}
+
+const hasFeatures = (result: unknown): boolean =>
+  Array.isArray(result) ? result.some(hasFeatures) : !!result;
+
+if (query.screenshot && query.batch) {
+  window.__screenshotBatch = {
+    async show({ place }: { place: number }) {
+      filterById('id', place);
+      mapLayers.updateLayerQuery(rusysService.id);
+      mapLayers.updateLayerQuery(rusysGridService.id);
+      const zoomed = await mapLayers.zoom(rusysService.id);
+      // A place QGIS does not draw leaves a fresh page at the whole-country view, not at the previous place.
+      if (!hasFeatures(zoomed)) mapLayers.centerMap();
+    },
+  };
 }
 
 if ((query.hideGrid || query.request) && user) {

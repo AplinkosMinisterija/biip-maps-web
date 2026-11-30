@@ -78,6 +78,10 @@ watch(
   async (value) => {
     if (!value || !$route?.query?.screenshot) return;
     await waitForLegend();
+    if ($route.query.batch) {
+      document.body.dataset.batchReady = 'true';
+      return;
+    }
     canvasToImage();
   },
   { immediate: true }
