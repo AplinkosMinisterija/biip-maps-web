@@ -4,6 +4,7 @@
     title="Įkelti failą arba pridėti koordinates"
     :show-close-btn="false"
     size="sm"
+    @close="onClose"
   >
     <UiTabs v-if="tabs.length" :tabs="tabs" :active="tabs[0].type">
       <template #default="{ activeTab }">
@@ -123,7 +124,34 @@ const tabs = [
   { type: "input", name: "Įklijuoti koordinates", icon: "curved-line" },
 ];
 
-defineExpose({ modal: uploadModalRef });
+const isEmbedded = window.self !== window.top;
+let isOpen = false;
+
+// Inside an iframe the modal can be no taller than the frame, so it takes the whole screen.
+function open() {
+  isOpen = true;
+  if (isEmbedded && document.fullscreenEnabled && !document.fullscreenElement) {
+    document.documentElement
+      .requestFullscreen()
+      .then(() => {
+        // The modal can be closed before the request settles.
+        if (!isOpen) leaveFullscreen();
+      })
+      .catch(() => undefined);
+  }
+  uploadModalRef.value?.open();
+}
+
+function onClose() {
+  isOpen = false;
+  leaveFullscreen();
+}
+
+async function leaveFullscreen() {
+  if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+}
+
+defineExpose({ open });
 
 function validateCoordinates() {
   isCoordinate(coordinatesInput.value, true);
@@ -165,13 +193,15 @@ async function upload() {
     }
   }
 
+  await leaveFullscreen();
+  uploadLoading.value = false;
+  uploadModalRef?.value?.close?.();
+
   if (geojson) {
+    mapLayers.map?.updateSize();
     mapLayers.zoomToFeatureCollection(geojson, { dataProjection });
     mapDraw.value.setFeatures(geojson, { dataProjection });
   }
-
-  uploadLoading.value = false;
-  uploadModalRef?.value?.close?.();
 
   // reset everything
   file.value = {};
