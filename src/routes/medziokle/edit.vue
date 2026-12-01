@@ -33,7 +33,7 @@
         </template>
 
         <UiButtonIcon icon="layers" @click="filtersStore.toggle('layers')" />
-        <UiButtonIcon v-if="!hideUpload" icon="upload" @click="uploadRef?.modal?.open?.()" />
+        <UiButtonIcon v-if="!hideUpload" icon="upload" @click="uploadRef?.open?.()" />
       </template>
       <template v-if="filtersStore.active || showBufferChangeBox" #filtersContent>
         <UiMapLayerToggle v-if="filtersStore.isActive('layers')" :layers="toggleLayers" />

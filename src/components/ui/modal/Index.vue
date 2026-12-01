@@ -45,6 +45,7 @@ defineProps({
   size: { type: String, default: "" },
   showCloseBtn: { type: Boolean, default: true },
 });
+const emit = defineEmits(["close"]);
 const isOpen = ref(false);
 const open = () => {
   isOpen.value = true;
@@ -52,6 +53,7 @@ const open = () => {
 
 const close = () => {
   isOpen.value = false;
+  emit("close");
 };
 
 defineExpose({ close, open });

@@ -9,7 +9,7 @@
     >
       <template #filters>
         <UiButtonIcon icon="layers" @click="filtersStore.toggle('layers')" />
-        <UiButtonIcon icon="upload" @click="uploadRef?.modal?.open?.()" />
+        <UiButtonIcon icon="upload" @click="uploadRef?.open?.()" />
       </template>
       <template v-if="filtersStore.active" #filtersContent>
         <UiMapLayerToggle v-if="filtersStore.isActive('layers')" :layers="toggleLayers" />
