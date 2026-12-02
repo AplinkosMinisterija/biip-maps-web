@@ -127,8 +127,8 @@ function parseSurvey(value: unknown): Survey[] {
       snowedHoursAgo: number(row.snowedHoursAgo),
       snowThickness: number(row.snowThickness),
       footprintsTotal: number(row.footprintsTotal) ?? 0,
-      huntingArea: areaName ? { name: areaName, mpvId: string(huntingArea?.mpvId) } : null,
-      municipality: savId && savName ? { id: savId, name: savName } : null,
+      huntingArea: areaName !== null ? { name: areaName, mpvId: string(huntingArea?.mpvId) } : null,
+      municipality: savId && savName !== null ? { id: savId, name: savName } : null,
       track: trackId
         ? { id: trackId, routeNumber: string(track?.routeNumber), length: number(track?.length) }
         : null,
@@ -249,6 +249,9 @@ export function surveyTimes(survey: Survey) {
 
 export const areaLabel = (area: Survey['huntingArea']) =>
   area ? [area.name, area.mpvId].filter(Boolean).join(' · ') : null;
+
+export const municipalityLabel = (municipality: Survey['municipality']) =>
+  municipality ? municipality.name || `Savivaldybė Nr. ${municipality.id}` : null;
 
 const decimal = new Intl.NumberFormat('lt-LT', { maximumFractionDigits: 2 });
 export const formatValue = (value: number | null, unit = '') =>

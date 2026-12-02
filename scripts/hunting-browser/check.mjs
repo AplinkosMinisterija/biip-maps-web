@@ -81,6 +81,28 @@ async function runUnitChecks() {
   );
   assert.equal(data.records.find((row) => row.animalName === 'Pilkas kiškis').count, 1);
   assert.throws(() => model.parseSeasonData({ ...seasonData, records: { features: [] } }, 2026));
+  const missingNames = structuredClone(seasonData);
+  missingNames.surveys[0].municipality.name = '';
+  missingNames.surveys[0].huntingArea.name = '';
+  const unnamed = model.parseSeasonData(missingNames, 2026).surveys[0];
+  assert.equal(unnamed.municipality.id, 21);
+  assert.equal(model.municipalityLabel(unnamed.municipality), 'Savivaldybė Nr. 21');
+  assert.equal(model.areaLabel(unnamed.huntingArea), 'MPV-901');
+  assert.equal(
+    model.filterSurveys(
+      [unnamed],
+      {
+        from: '2026-04-01',
+        to: '2027-03-31',
+        status: null,
+        animal: null,
+        municipality: 21,
+        search: 'MPV-901',
+      },
+      2026,
+    ).length,
+    1,
+  );
   console.log('PASS snow footprint allowlist, local times, totals and invalid responses');
 }
 

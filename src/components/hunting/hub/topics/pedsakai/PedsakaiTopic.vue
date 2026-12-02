@@ -243,6 +243,7 @@ import {
   QUESTION,
   filterSurveys,
   formatValue,
+  municipalityLabel,
 } from '@/utils/hunting/hub/pedsakai/model';
 import { kpis, summarize, tables } from '@/utils/hunting/hub/pedsakai/tables';
 import { S, TOPIC_TABS } from '@/utils/hunting/hub/strings';
@@ -326,7 +327,9 @@ const places = computed(() => {
   const values = (data.value?.surveys ?? []).flatMap((row) =>
     row.municipality ? [[row.municipality.id, row.municipality] as const] : [],
   );
-  return [...new Map(values).values()].sort((a, b) => a.name.localeCompare(b.name, 'lt'));
+  return [...new Map(values).values()]
+    .map((place) => ({ id: place.id, name: municipalityLabel(place)! }))
+    .sort((a, b) => a.name.localeCompare(b.name, 'lt'));
 });
 const filterProps = computed(() => ({
   interval: interval.value,

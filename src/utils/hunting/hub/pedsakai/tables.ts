@@ -1,5 +1,5 @@
 import type { ColumnDef, KpiDef, TableDef } from '../types';
-import { areaLabel, formatValue, STATUSES, type Survey } from './model';
+import { areaLabel, formatValue, municipalityLabel, STATUSES, type Survey } from './model';
 
 interface SpeciesRow {
   id: number;
@@ -28,7 +28,7 @@ export function summarize(surveys: Survey[], animal: number | null) {
     const trackId = row.track?.id;
     const placeId = row.municipality?.id ?? null;
     const place = places.get(placeId) ?? {
-      name: row.municipality?.name ?? 'Nenurodyta',
+      name: municipalityLabel(row.municipality) ?? 'Nenurodyta',
       done: 0,
       planned: 0,
       footprints: 0,
@@ -116,7 +116,7 @@ const column = <R>(
 const surveysColumns: ColumnDef<Survey>[] = [
   column('date', 'Data', (row) => row.date),
   column('status', 'Būsena', (row) => STATUSES[row.status]),
-  column('municipality', 'Savivaldybė', (row) => row.municipality?.name ?? null),
+  column('municipality', 'Savivaldybė', (row) => municipalityLabel(row.municipality)),
   column('area', 'MPV', (row) => areaLabel(row.huntingArea)),
   column('route', 'Maršruto Nr.', (row) => row.track?.routeNumber ?? null),
   column('length', 'Ilgis, km', (row) => row.track?.length ?? null, true),

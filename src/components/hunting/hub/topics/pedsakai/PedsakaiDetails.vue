@@ -40,7 +40,9 @@
           </div>
           <div class="flex justify-between gap-3">
             <dt class="text-ink-muted">Savivaldybė</dt>
-            <dd class="text-right font-semibold">{{ first?.municipality?.name ?? '–' }}</dd>
+            <dd class="text-right font-semibold">
+              {{ municipalityLabel(first?.municipality ?? null) ?? '–' }}
+            </dd>
           </div>
           <div class="flex justify-between gap-3">
             <dt class="text-ink-muted">Ilgis</dt>
@@ -96,6 +98,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import {
   areaLabel,
+  municipalityLabel,
   DIRECTIONS,
   formatValue,
   routeLabel,
