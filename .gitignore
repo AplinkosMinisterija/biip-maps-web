@@ -28,3 +28,5 @@ coverage
 *.sw?
 
 eslint-results.sarif
+
+/artifacts/hunting-browser/

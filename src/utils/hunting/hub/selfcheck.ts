@@ -55,6 +55,8 @@ import {
   keptQuery,
   LIVE_TABLES,
   ownedKeys,
+  PEDSAKAI_KEYS,
+  PEDSAKAI_TABLES,
   STEBEJIMAI_KEYS,
   STEBEJIMAI_TABLES,
   WOLVES_KEYS,
@@ -93,6 +95,7 @@ const LIVE_KEYS: Readonly<Record<string, readonly string[]>> = Object.freeze(
   Object.assign(Object.create(null) as Record<string, readonly string[]>, {
     vilkai: WOLVES_KEYS,
     stebejimai: STEBEJIMAI_KEYS,
+    pedsakai: PEDSAKAI_KEYS,
   }),
 );
 
@@ -1051,7 +1054,7 @@ function runLiveTopicChecks(check: Check, eq: Eq) {
     const topic = getTopic('stebejimai');
     return eq(
       [
-        TOPIC_ORDER[TOPIC_ORDER.length - 1],
+        TOPIC_ORDER[TOPIC_ORDER.length - 2],
         hasTopic('stebejimai'),
         topic.id,
         topic.kind,
@@ -1065,6 +1068,41 @@ function runLiveTopicChecks(check: Check, eq: Eq) {
     );
   });
 
+  check('Pėdsakai sniege: registras, nuorodos ir įterpimas', () => {
+    const topic = getTopic('pedsakai');
+    const query = {
+      tema: 'pedsakai',
+      lentele: 'apskaitos',
+      busena: 'ENDED',
+      'pedsaku-rusis': '1',
+      marsrutas: 'Žiemė-9',
+    };
+    return eq(
+      [
+        TOPIC_ORDER[TOPIC_ORDER.length - 1],
+        topic.kind,
+        topic.defaultTable,
+        LIVE_TABLES.pedsakai,
+        EMBED_TOPICS.pedsakai.tables === PEDSAKAI_TABLES,
+        stateQuery(query),
+        keptQuery({ ...query, debug: '1' }),
+        parseCommand({
+          biipHunting: { v: 1, type: 'set', tema: 'pedsakai', view: 'table', lentele: 'rusys' },
+        }),
+      ],
+      [
+        'pedsakai',
+        'live',
+        'apskaitos',
+        ['apskaitos', 'rusys', 'savivaldybes'],
+        true,
+        query,
+        { debug: '1' },
+        { type: 'set', tema: 'pedsakai', view: 'table', lentele: 'rusys' },
+      ],
+    );
+  });
+
   check('Gyvos temos = LIVE_HOSTS', () => {
     const live = TOPICS.filter((t) => t.kind === 'live').map((t) => t.id);
     return eq(
@@ -1073,15 +1111,17 @@ function runLiveTopicChecks(check: Check, eq: Eq) {
         sortedList(Object.keys(LIVE_HOSTS)),
         LIVE_HOSTS.vilkai,
         LIVE_HOSTS.stebejimai,
+        LIVE_HOSTS.pedsakai,
         Object.getPrototypeOf(LIVE_HOSTS) === null,
         Object.isFrozen(LIVE_HOSTS),
         typeof LIVE_HOSTS.constructor,
       ],
       [
         sortedList(Object.keys(LIVE_HOSTS)),
-        ['stebejimai', 'vilkai'],
+        ['pedsakai', 'stebejimai', 'vilkai'],
         'HuntingHubTopicsVilkaiVilkaiTopic',
         'HuntingHubTopicsStebejimaiStebejimaiTopic',
+        'HuntingHubTopicsPedsakaiPedsakaiTopic',
         true,
         true,
         'undefined',
@@ -1103,7 +1143,15 @@ function runLiveTopicChecks(check: Check, eq: Eq) {
         Object.isFrozen(LIVE_TABLES),
         defaults.map((t) => t.id),
       ],
-      [true, true, ['irasai', 'rusys', 'savivaldybes'], ['stebejimai', 'vilkai'], true, true, []],
+      [
+        true,
+        true,
+        ['irasai', 'rusys', 'savivaldybes'],
+        ['pedsakai', 'stebejimai', 'vilkai'],
+        true,
+        true,
+        [],
+      ],
     );
   });
 
@@ -1161,6 +1209,9 @@ function runLiveTopicChecks(check: Check, eq: Eq) {
           'budas',
           'gyvunas',
           'faktas',
+          'busena',
+          'pedsaku-rusis',
+          'marsrutas',
           'x',
           'y',
           'z',
@@ -1227,7 +1278,7 @@ function runLiveTopicChecks(check: Check, eq: Eq) {
     }
     // Apžvalga states its own rules too (OVERVIEW-27: the Stebėjimai card shows exact places),
     // and so does Vilkai (CONTENT-03: one point and one row per wolf).
-    const own = ['stebejimai', 'apzvalga', 'vilkai'];
+    const own = ['stebejimai', 'pedsakai', 'apzvalga', 'vilkai'];
     const others = TOPICS.filter((t) => own.indexOf(t.id) < 0 && t.aboutCommon).map((t) => t.id);
     if (others.length) problems.push(`aboutCommon on ${others.join(', ')}`);
     return problems.length === 0 || problems.join('; ');

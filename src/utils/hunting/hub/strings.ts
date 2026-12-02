@@ -12,6 +12,7 @@ export const TOPIC_ORDER: TopicId[] = [
   'limitai',
   'zala',
   'stebejimai',
+  'pedsakai',
 ];
 
 // Tab labels and mobile menu subtitles (§2.2). Topic modules use the same texts in TopicDef.
@@ -22,6 +23,7 @@ export const TOPIC_TABS: Record<TopicId, string> = {
   limitai: 'Briedžių limitai',
   zala: 'Žala',
   stebejimai: 'Stebėjimai',
+  pedsakai: 'Pėdsakai sniege',
 };
 export const TOPIC_SUBTITLES: Record<TopicId, string> = {
   apzvalga: 'Šio sezono būklė vienoje vietoje',
@@ -30,6 +32,7 @@ export const TOPIC_SUBTITLES: Record<TopicId, string> = {
   limitai: 'Kiek briedžių leista ir kiek panaudota',
   zala: 'Pranešimai apie laukinių gyvūnų padarytą žalą',
   stebejimai: 'Pranešimai apie stebėtus vilkus, lūšis, lokius ir stumbrus',
+  pedsakai: 'Pėdsakų sniege apskaitos, maršrutai ir aptiktos rūšys',
 };
 
 // A badge on its own (D10, OVERVIEW-18): the label says what it qualifies.
@@ -162,7 +165,7 @@ export const S = {
   // `at` = 'yyyy-MM-dd HH:mm' (Vilnius).
   provenanceLive: (at: string) => `Duomenys atnaujinti ${at} · BĮIP ir BIOMON`,
   provenanceOverview: (date: string) =>
-    `Duomenys ${date} būklei · vilkai ir stebėjimai – tiesiogiai iš BĮIP`,
+    `Duomenys ${date} būklei · vilkai, stebėjimai ir pėdsakų sniege apskaitos – tiesiogiai iš BĮIP`,
   provenanceLink: 'Apie duomenis', // appended as a link after " · "
   provenanceSnapshotTitle: (date: string) =>
     `Rodoma ${date} parengta BĮIP suvestinių kopija; vėlesni įrašai į ją nepatenka.`,

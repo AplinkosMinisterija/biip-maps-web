@@ -39,6 +39,7 @@ export const LIVE_HOSTS: Readonly<Record<string, string>> = Object.freeze(
   Object.assign(Object.create(null) as Record<string, string>, {
     vilkai: 'HuntingHubTopicsVilkaiVilkaiTopic',
     stebejimai: 'HuntingHubTopicsStebejimaiStebejimaiTopic',
+    pedsakai: 'HuntingHubTopicsPedsakaiPedsakaiTopic',
   }),
 );
 

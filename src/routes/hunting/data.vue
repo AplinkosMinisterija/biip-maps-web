@@ -20,7 +20,7 @@
       <template v-if="!isMobile">
         <HuntingHubShellTopBar v-if="!embed" />
         <!-- Apžvalga has no filters (D8): no bar with a dead season pill. -->
-        <HuntingHubShellFilterBar v-if="topicKind !== 'overview'" />
+        <HuntingHubShellFilterBar v-if="usesShellFilterBar" />
 
         <template v-if="topicKind === 'snapshot'">
           <HuntingHubShellPanelFrame
@@ -373,6 +373,9 @@ onBeforeUnmount(() => window.removeEventListener('vite:preloadError', onPreloadE
 
 // ---- Layout state.
 const topicKind = computed(() => ctx?.topic.value.kind ?? 'overview');
+const usesShellFilterBar = computed(
+  () => topicKind.value !== 'overview' && ctx?.sel.value.topic !== 'pedsakai',
+);
 const tableOpen = computed(() => !!ctx && ctx.sel.value.table !== null);
 const sav = computed(() => ctx?.sel.value.sav ?? null);
 const railed = computed(() => !!ctx && topicKind.value === 'snapshot' && ctx.layout.railed.value);

@@ -10,7 +10,14 @@
 
 import type { Ramp } from './colors';
 
-export type TopicId = 'apzvalga' | 'vilkai' | 'laimikiai' | 'limitai' | 'zala' | 'stebejimai';
+export type TopicId =
+  | 'apzvalga'
+  | 'vilkai'
+  | 'laimikiai'
+  | 'limitai'
+  | 'zala'
+  | 'stebejimai'
+  | 'pedsakai';
 export type SnapshotFile = 'meta' | 'loots' | 'limits' | 'damages' | 'wolves';
 export type SeasonState = 'vyksta' | 'preliminarus' | 'dalinis' | 'galutinis';
 export type DamageGroup = 'kanopiniai' | 'stumbrai' | 'bebrai' | 'vilkai' | 'lusys' | 'lokiai';

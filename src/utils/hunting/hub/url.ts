@@ -35,12 +35,25 @@ export const STEBEJIMAI_KEYS = [
   'lentele',
 ];
 export const STEBEJIMAI_TABLES = ['irasai', 'rusys', 'savivaldybes'];
+export const PEDSAKAI_KEYS = [
+  'sezonas',
+  'nuo',
+  'iki',
+  'busena',
+  'pedsaku-rusis',
+  'sav',
+  'marsrutas',
+  'lentele',
+];
+export const PEDSAKAI_TABLES = ['apskaitos', 'rusys', 'savivaldybes'];
+export const PEDSAKAI_SEARCH = /^[^\p{C}]{1,80}$/u;
 // Table ids per live topic. No prototype, frozen: `LIVE_TABLES[id]` is undefined for
 // anything but these ids.
 export const LIVE_TABLES: Readonly<Record<string, readonly string[]>> = Object.freeze(
   Object.assign(Object.create(null) as Record<string, readonly string[]>, {
     vilkai: WOLVES_TABLES,
     stebejimai: STEBEJIMAI_TABLES,
+    pedsakai: PEDSAKAI_TABLES,
   }),
 );
 
@@ -52,7 +65,14 @@ export const queryString = (query: Query, key: string) => {
 /** Every key the hub or one of its topics owns. */
 export function ownedKeys(dimKeys: string[] = []) {
   return Array.from(
-    new Set([...HUB_KEYS, ...DIM_KEYS, ...WOLVES_KEYS, ...STEBEJIMAI_KEYS, ...dimKeys]),
+    new Set([
+      ...HUB_KEYS,
+      ...DIM_KEYS,
+      ...WOLVES_KEYS,
+      ...STEBEJIMAI_KEYS,
+      ...PEDSAKAI_KEYS,
+      ...dimKeys,
+    ]),
   );
 }
 

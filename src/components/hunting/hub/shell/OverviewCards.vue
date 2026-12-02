@@ -199,6 +199,8 @@ import {
 } from 'vue';
 import { HUB_CTX } from '@/composables/hunting/hub/context';
 import { fetchTotals } from '@/composables/hunting/useWolvesData';
+import { usePedsakaiSeason } from '@/composables/hunting/hub/pedsakai/usePedsakaiData';
+import { EMPTY_SEASON } from '@/utils/hunting/hub/pedsakai/model';
 import { useStebData, type StebData } from '@/composables/hunting/hub/stebejimai/useStebData';
 import type { Badge, OverviewCard, Provenance, TopicDef, TopicId } from '@/utils/hunting/hub/types';
 import { S, TOPIC_TABS } from '@/utils/hunting/hub/strings';
@@ -206,7 +208,7 @@ import { createHeightReporter, heightMessage } from '@/utils/hunting/hub/embed';
 import { vilkaiOverviewLive, type VilkaiLiveStatus } from '@/utils/hunting/hub/topics/vilkai';
 import { stebOverviewNumbers, wpPageUrl } from '@/utils/hunting/hub/stebejimai/model';
 import { statusModel } from '@/utils/hunting/wolves';
-import { seasonInterval, seasonLabel, seasonOfDay } from '@/utils/hunting/dates';
+import { formatInt, seasonInterval, seasonLabel, seasonOfDay } from '@/utils/hunting/dates';
 import { CARD, CTA_LINK, KPI_VALUE } from './controls';
 import NowrapText from './NowrapText.vue';
 
@@ -219,7 +221,7 @@ const ctx = inject(HUB_CTX)!;
 
 // Two groups (D8): the hunt itself, and the reports of damage and observations.
 const GROUPS: { id: string; title: string; topics: TopicId[] }[] = [
-  { id: 'medziokle', title: 'Medžioklė', topics: ['vilkai', 'laimikiai', 'limitai'] },
+  { id: 'medziokle', title: 'Medžioklė', topics: ['vilkai', 'laimikiai', 'limitai', 'pedsakai'] },
   // Observations come mostly from hunting-area users, so the label names the reports, not
   // the reporters (CONTENT-08).
   { id: 'pranesimai', title: 'Pranešimai apie žalą ir stebėjimus', topics: ['zala', 'stebejimai'] },
@@ -237,6 +239,7 @@ const ready = computed(() => ctx.data.phase.value === 'ready' && !!ctx.data.snap
 // snapshot card (the sentence), and nothing waits for them.
 const wolves = shallowRef<VilkaiLiveStatus | null>(null);
 const steb = shallowRef<StebData | null>(null);
+const pedsakai = shallowRef<ReturnType<typeof usePedsakaiSeason> | null>(null);
 const liveScope = effectScope();
 const totalsAbort = new AbortController();
 let liveStarted = false;
@@ -257,6 +260,7 @@ function startLive() {
   // The Stebėjimai tab's loader (same proxy, all-or-nothing).
   liveScope.run(() => {
     steb.value = useStebData({ enabled: true });
+    pedsakai.value = usePedsakaiSeason(() => season);
   });
 }
 watch(
@@ -294,6 +298,16 @@ function cardOf(id: TopicId): OverviewCard | null {
     }
     // Still loading: the card without its number and lines; failed: the description.
     if (phase !== 'error') return { ...card, answer: '' };
+  }
+  if (id === 'pedsakai') {
+    const surveys = pedsakai.value?.data.value?.surveys;
+    if (!surveys) return card;
+    if (!surveys.length) return { ...card, answer: EMPTY_SEASON };
+    return {
+      ...card,
+      value: formatInt(surveys.reduce((sum, row) => sum + row.footprintsTotal, 0)),
+      unit: 'pėdsakų suskaičiuota',
+    };
   }
   return card;
 }
