@@ -5,6 +5,9 @@
 import { hasTopic } from '@/utils/hunting/hub/topics';
 import type { TopicId } from '@/utils/hunting/hub/types';
 import {
+  PEDSAKAI_KEYS,
+  PEDSAKAI_SEARCH,
+  PEDSAKAI_TABLES,
   STEBEJIMAI_KEYS,
   STEBEJIMAI_TABLES,
   WOLVES_KEYS,
@@ -72,7 +75,7 @@ export const isEmbedQuery = (query: Query) => queryString(query, 'embed') === '1
 // `constructor` or `__proto__` must not find Object.prototype members.
 export const PASS_KEYS: Readonly<Record<string, RegExp>> = Object.freeze(
   Object.assign(Object.create(null) as Record<string, RegExp>, {
-    tema: /^(apzvalga|vilkai|laimikiai|limitai|zala|stebejimai)$/,
+    tema: /^(apzvalga|vilkai|laimikiai|limitai|zala|stebejimai|pedsakai)$/,
     lentele: /^[a-z]{3,20}$/,
     sezonas: /^\d{4}-\d{4}$/,
     sav: /^\d{1,3}$/,
@@ -88,6 +91,9 @@ export const PASS_KEYS: Readonly<Record<string, RegExp>> = Object.freeze(
     // Stebėjimai species and fact slugs (STEB-SPEC §4.2); not `rusis`, which is Laimikiai's.
     gyvunas: /^[a-z0-9-]{1,40}$/,
     faktas: /^[a-z0-9-]{1,60}$/,
+    busena: /^(PLANNED|STARTED|ENDED)$/,
+    'pedsaku-rusis': /^\d{1,15}$/,
+    marsrutas: PEDSAKAI_SEARCH,
     x: /^-?\d{1,8}(\.\d{1,6})?$/,
     y: /^-?\d{1,8}(\.\d{1,6})?$/,
     z: /^\d{1,2}(\.\d{1,3})?$/,
@@ -139,6 +145,11 @@ const EMBED_TOPIC_DEFS = {
     defaultTable: 'irasai',
     tables: STEBEJIMAI_TABLES,
     keys: STEBEJIMAI_KEYS.filter((key) => key !== 'lentele'),
+  },
+  pedsakai: {
+    defaultTable: PEDSAKAI_TABLES[0],
+    tables: PEDSAKAI_TABLES,
+    keys: PEDSAKAI_KEYS.filter((key) => key !== 'lentele'),
   },
 } as const;
 

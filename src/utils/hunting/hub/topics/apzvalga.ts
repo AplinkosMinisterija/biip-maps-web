@@ -17,7 +17,7 @@ export const about = {
   source: [
     'Kortelės rodo tuos pačius skaičius kaip temų skiltys. Laimikiai, limitai ir žala – iš BĮIP ' +
       'duomenų kopijos (jos data – eilutėje „Duomenys … būklei“); vilkų skaitiklis ir ' +
-      'stebėjimai – tiesiogiai iš BĮIP; praėjusio sezono vilkų skaičius – oficialus AM.',
+      'stebėjimai ir pėdsakų sniege apskaitos – tiesiogiai iš BĮIP; praėjusio sezono vilkų skaičius – oficialus AM.',
   ],
   meaning: [
     'Kiekviena kortelė atsako į vieną klausimą. Virš skaičiaus nurodytas jo sezonas: kol ' +
@@ -32,9 +32,9 @@ export const about = {
 
 const aboutCommon = [
   ABOUT_LOCALE_RULE,
-  'Asmens duomenys neskelbiami. Stebėjimai rodomi su pranešime nurodyta vieta, vilkai – ' +
-    'apytiksliai (1 km tinklelio langelio centre); kitų temų skaičiai – savivaldybių ir ' +
-    'Lietuvos sumos.',
+  'Asmens duomenys neskelbiami. Stebėjimai ir pėdsakai rodomi su nurodyta vieta, vilkai – ' +
+    'apytiksliai (1 km tinklelio langelio centre). Laimikių, limitų ir žalos skaičiai ' +
+    'pateikiami savivaldybių ir Lietuvos lygmeniu.',
 ];
 
 export const apzvalga: TopicDef = {
