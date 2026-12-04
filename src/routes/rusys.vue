@@ -414,7 +414,7 @@ mapLayers
       eventBus.emit('uiSidebar', { open: !!selectedFeatures.value.length });
     });
   })
-  .toggleVisibility(srisAccessService.id, !!query.amateur);
+  .toggleVisibility(srisAccessService.id, !!query.amateur && !!user);
 
 if (query.place || query.selectPlace) {
   mapLayers.setSublayers(srisService.id, 'radavietes');
