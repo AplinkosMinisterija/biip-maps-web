@@ -48,7 +48,7 @@
           :search-line="true"
           :search-polygon="true"
           :value="filtersStore.search"
-          :types="['geoportal']"
+          :types="['geoportal', 'boundaries.parcels']"
           @select="selectSearch"
         />
       </template>
