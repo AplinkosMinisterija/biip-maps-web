@@ -34,6 +34,7 @@ Every map layer the app can draw — base maps, WMS/ArcGIS overlays, vector tile
 - `boundaries.biip.lt/tiles/*.pmtiles` mirrors `govlt/national-boundaries` releases (~2×/month). Its `planetiler:buildtime` metadata says 2024 and is **stale metadata**, not the data vintage — compare the file size against the release asset instead.
 - `/edit` is one shared route: biip-rusys-web (observation + request forms), biip-admin-web (species and žuvinimas draw) and biip-uetk-web all embed it. A change to its layer list reaches all of them. Medžioklė has its own copy at `routes/medziokle/edit.vue`.
 - An ArcGIS layer only requests its image once the view has a centre and a resolution; after a programmatic `toggleVisibility` nothing is fetched until the map renders again. When verifying in a browser, move the view (a `wheel` event on `map.getViewport()` is enough) before concluding the layer is broken.
+- `srisAccessService` (`/proxy/rusys/maps/access/my`) is `MAPS_PRIVATE`: without a valid `auth` token the API answers 401. `rusys.vue` therefore switches it on only for `amateur && user`. biip-rusys-web always sends `amateur=true`, so gating on `amateur` alone fired a 401 for every viewer without a token.
 - `gamtotvarkaStvk*` sub-services exist as separate exports only so the nested menu can find them by id; they are plain WMS layers and may be used standalone (`stvkEbBuveines` is used that way by `rusys` and `edit`).
 
-_Updated 2026-11-13._
+_Updated 2026-12-04._
